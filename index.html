@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أكاديمية الشطرنج</title>
+<meta name="claude:search" content="تطبيق عربي لتعليم الشطرنج من الصفر. دروس تفاعلية لحركة القطع والقواعد والافتتاحيات، وتمارين كش مات، ونظام نقاط ومستويات وخارطة طريق نحو الاحتراف. يشبه دروس وتمارين chess.com.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f1ea;--card:#fff;--tx:#2a2a26;--mut:#77756b;--ac:#4e8a3e;--gd:#d89a1c;--l:#eeeed2;--d:#769656;--hl:rgba(230,180,30,.65)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#262522;--card:#312e2b;--tx:#f2f0e8;--mut:#a5a198;--ac:#81b64c;--gd:#f0b429;--l:#ebecd0;--d:#779556}}
+:root[data-theme="dark"]{--bg:#262522;--card:#312e2b;--tx:#f2f0e8;--mut:#a5a198;--ac:#81b64c;--gd:#f0b429;--l:#ebecd0;--d:#779556}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,system-ui,sans-serif;padding-bottom:70px;max-width:520px;margin-inline:auto}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0;font-weight:800}
+.xp{background:var(--card);border-radius:20px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--gd)}
+main{padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}
+.les{display:flex;gap:12px;align-items:center;cursor:pointer;width:100%;border:0;color:var(--tx);font:inherit;text-align:start}
+.num{width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.num.ok{background:var(--gd)}
+.les small{color:var(--mut);display:block}
+#bd{display:grid;grid-template-columns:repeat(8,1fr);direction:ltr;border-radius:8px;overflow:hidden;width:100%;max-width:100%;aspect-ratio:1;margin:8px 0}
+.sq{display:grid;place-items:center;font-size:min(9vw,44px);line-height:1;position:relative;user-select:none;cursor:pointer}
+.sq.l{background:var(--l)}.sq.d{background:var(--d)}
+.sq.sel{background:var(--hl)}
+.sq.mv::after{content:"";width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.25);position:absolute}
+.sq.cap::after{width:84%;height:84%;background:none;border:4px solid rgba(0,0,0,.25)}
+.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px #000}.k{color:#1c1c1c;text-shadow:0 0 1px #fff}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;width:100%;margin-top:6px}
+button.b.g{background:var(--card);color:var(--tx);border:1px solid var(--mut)}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;background:var(--card);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(128,128,128,.25)}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-weight:700;font-size:13px}
+nav button.on{color:var(--ac)}
+nav span{display:block;font-size:20px}
+.msg{min-height:24px;font-weight:700;text-align:center}
+.bar{height:10px;background:rgba(128,128,128,.25);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--gd)}
+p{line-height:1.8;margin:6px 0}
+</style>
+</head>
+<body>
+<header><h1>♞ أكاديمية الشطرنج</h1><div class="xp" id="xp"></div></header>
+<main id="m"></main>
+<nav><button data-t="les" class="on"><span>📖</span>الدروس</button><button data-t="pz"><span>🧩</span>تمارين</button><button data-t="me"><span>🏆</span>طريقي</button></nav>
+<script>
+var G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+var LES=[
+{t:'الرقعة والقطع',x:'الرقعة 64 مربعًا (8×8). الأبيض يبدأ دائمًا، والمربع الأيمن السفلي لكل لاعب أبيض. القطع: الملك، الوزير، رخان، فيلان، حصانان، وثمانية بيادق. المس أي قطعة لترى أين تستطيع الذهاب.',f:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'},
+{t:'الرخ',x:'يتحرك الرخ في خطوط مستقيمة أفقيًا أو عموديًا بأي عدد من المربعات. قيمته 5 نقاط. يصبح قويًا جدًا في الخطوط المفتوحة.',f:'8/8/8/3R4/8/8/8/8'},
+{t:'الفيل',x:'يتحرك الفيل قطريًا فقط، فيبقى طوال اللعبة على لون واحد من المربعات. قيمته 3 نقاط. الفيلان معًا قوة كبيرة.',f:'8/8/8/3B4/8/8/8/8'},
+{t:'الوزير',x:'أقوى قطعة: يجمع حركة الرخ والفيل. قيمته 9 نقاط. لا تخرجه مبكرًا جدًا حتى لا يطاردك الخصم به.',f:'8/8/8/3Q4/8/8/8/8'},
+{t:'الحصان',x:'يتحرك على شكل حرف L: مربعان ثم مربع واحد. هو القطعة الوحيدة التي تقفز فوق غيرها. قيمته 3 نقاط، وهو أقوى في وسط الرقعة.',f:'8/8/8/3N4/8/8/8/8'},
+{t:'الملك والكش',x:'يتحرك الملك مربعًا واحدًا في أي اتجاه، ولا يمكنه الذهاب إلى مربع مهاجَم. إذا هوجم الملك فهذا «كش» ويجب إنقاذه فورًا. إن لم تكن هناك طريقة للإنقاذ فهذا «كش مات» وتنتهي اللعبة.',f:'8/8/8/3K4/8/8/8/8'},
+{t:'البيدق',x:'يتقدم البيدق مربعًا واحدًا للأمام (ومربعين في أول حركة له) لكنه يأكل قطريًا. إذا وصل إلى آخر الرقعة يتحول إلى وزير غالبًا. قيمته نقطة واحدة.',f:'8/8/2p1p3/3n4/4P3/8/8/8'},
+{t:'قواعد خاصة',x:'التبييت: يتحرك الملك مربعين نحو الرخ ويقفز الرخ فوقه، بشرط ألا يكونا قد تحركا ولا يكون الملك في كش. الأخذ بالمرور: يأكل البيدق بيدقًا خصمه تقدم مربعين بجانبه. التعادل بالتعادل الاضطراري (بات) أو بتكرار الوضع.',f:'r3k2r/8/8/8/8/8/8/R3K2R'},
+{t:'مبادئ الافتتاح',x:'1) سيطر على الوسط بالبيادق (e4 أو d4). 2) أخرج الأحصنة ثم الأفيال. 3) بيّت ملكك مبكرًا. 4) لا تحرّك القطعة نفسها مرتين دون سبب. 5) لا تخرج الوزير مبكرًا.',f:'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R'},
+{t:'كش مات بسيط',x:'أشهر نمط: كش مات الرخ على الصف الأخير، عندما يكون الملك محاصرًا ببياديقه. ابحث دائمًا عن ملك خصمك المحاصَر. جرّب بنفسك في تبويب «تمارين».',f:'6k1/5ppp/8/8/8/8/5PPP/R5K1'}];
+var PZ=[
+{f:'6k1/5ppp/8/8/8/8/5PPP/R5K1',s:[[7,0],[0,0]],h:'الملك الأسود محاصر ببياديقه، فكّر في الصف الأخير.'},
+{f:'7k/5Q2/6K1/8/8/8/8/8',s:[[1,5],[1,6]],h:'ضع الوزير بجوار الملك مدعومًا بملكك.'},
+{f:'7k/8/6K1/8/8/8/8/R7',s:[[7,0],[0,0]],h:'الرخ يقطع الصف الأخير والملك يغطي الباقي.'},
+{f:'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR',s:[[3,7],[1,5]],h:'كش مات الحلاق: هاجم البيدق f7 المحمي بفيلك.'}];
+var S={xp:0,les:[],pz:[]};
+try{var sv=JSON.parse(localStorage.getItem('chess'));if(sv)S=sv}catch(e){}
+function save(){try{localStorage.setItem('chess',JSON.stringify(S))}catch(e){}}
+var RK=[[0,'مبتدئ'],[40,'متعلم'],[90,'لاعب نادي'],[150,'متقدم'],[220,'خبير']];
+function rank(){var r=RK[0][1];RK.forEach(function(k){if(S.xp>=k[0])r=k[1]});return r}
+var b=[],sel=null,mode=null,cur=0,msgEl;
+function load(f){b=f.split('/').map(function(r){var o=[];r.split('').forEach(function(c){if(/\d/.test(c))for(var i=0;i<+c;i++)o.push(null);else o.push(c)});return o})}
+function mv(r,c){var p=b[r][c],w=p===p.toUpperCase(),t=p.toLowerCase(),o=[];
+function add(R,C){if(R<0||R>7||C<0||C>7)return false;var q=b[R][C];if(!q){o.push([R,C]);return true}if((q===q.toUpperCase())!==w)o.push([R,C]);return false}
+var D=[[1,0],[-1,0],[0,1],[0,-1]],X=[[1,1],[1,-1],[-1,1],[-1,-1]];
+if(t==='n')[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(function(d){add(r+d[0],c+d[1])});
+else if(t==='k')D.concat(X).forEach(function(d){add(r+d[0],c+d[1])});
+else if(t==='p'){var d=w?-1:1;if(r+d>=0&&r+d<8&&!b[r+d][c]){o.push([r+d,c]);if(r===(w?6:1)&&!b[r+2*d][c])o.push([r+2*d,c])}[-1,1].forEach(function(x){var R=r+d,C=c+x;if(R>=0&&R<8&&C>=0&&C<8&&b[R][C]&&(b[R][C]===b[R][C].toUpperCase())!==w)o.push([R,C])})}
+else{var ds=t==='r'?D:t==='b'?X:D.concat(X);ds.forEach(function(d){var R=r+d[0],C=c+d[1];while(add(R,C)&&!b[R][C]){R+=d[0];C+=d[1]}})}
+return o}
+function draw(){var h='',tg=sel?mv(sel[0],sel[1]):[];
+for(var r=0;r<8;r++)for(var c=0;c<8;c++){var p=b[r][c],cl='sq '+((r+c)%2?'d':'l');
+if(sel&&sel[0]===r&&sel[1]===c)cl+=' sel';
+tg.forEach(function(m){if(m[0]===r&&m[1]===c)cl+=p?' cap':' mv'});
+h+='<div class="'+cl+'" data-r="'+r+'" data-c="'+c+'">'+(p?'<span class="'+(p===p.toUpperCase()?'w':'k')+'">'+G[p.toUpperCase()]+'</span>':'')+'</div>'}
+document.getElementById('bd').innerHTML=h}
+function tap(e){var s=e.target.closest('.sq');if(!s)return;var r=+s.dataset.r,c=+s.dataset.c,p=b[r][c];
+if(mode==='pz'){
+if(sel){var ok=PZ[cur].s;if(r===ok[1][0]&&c===ok[1][1]&&sel[0]===ok[0][0]&&sel[1]===ok[0][1]){
+b[r][c]=b[sel[0]][sel[1]];b[sel[0]][sel[1]]=null;sel=null;draw();
+msgEl.textContent='✅ كش مات! أحسنت';if(S.pz.indexOf(cur)<0){S.pz.push(cur);S.xp+=15;save();xpv()}
+document.getElementById('nx').style.display='block';mode='done';return}
+if(p&&p===p.toUpperCase()){sel=[r,c];draw();return}
+sel=null;msgEl.textContent='❌ ليست الحركة الصحيحة، جرّب مرة أخرى';draw();return}
+if(p&&p===p.toUpperCase()){sel=[r,c];draw()}
+}else{sel=p?[r,c]:null;draw()}}
+function xpv(){document.getElementById('xp').textContent='⭐ '+S.xp+' · '+rank()}
+function brd(){return '<div id="bd"></div>'}
+function lessons(){mode=null;var h='<p style="color:var(--mut)">ابدأ من الدرس الأول وتقدّم خطوة خطوة.</p>';
+LES.forEach(function(l,i){var d=S.les.indexOf(i)>=0;h+='<button class="card les" data-i="'+i+'"><div class="num'+(d?' ok':'')+'">'+(d?'✓':i+1)+'</div><div><b>'+l.t+'</b><small>'+(d?'مكتمل':'+10 نقاط')+'</small></div></button>'});
+m.innerHTML=h}
+function lesson(i){mode='les';sel=null;var l=LES[i];load(l.f);
+m.innerHTML='<div class="card"><h2 style="margin:0">'+l.t+'</h2><p>'+l.x+'</p>'+brd()+'<p style="color:var(--mut);font-size:13px;text-align:center">المس أي قطعة لتعرف حركتها</p><button class="b" id="dn">فهمت الدرس ✓</button><button class="b g" id="bk">رجوع</button></div>';
+draw();document.getElementById('bd').onclick=tap;
+document.getElementById('dn').onclick=function(){if(S.les.indexOf(i)<0){S.les.push(i);S.xp+=10;save();xpv()}if(i+1<LES.length)lesson(i+1);else lessons()};
+document.getElementById('bk').onclick=lessons}
+function puzzle(i){cur=i%PZ.length;mode='pz';sel=null;load(PZ[cur].f);
+m.innerHTML='<div class="card"><h2 style="margin:0">تمرين '+(cur+1)+' من '+PZ.length+'</h2><p>الأبيض يلعب ويحقق كش مات في حركة واحدة.</p>'+brd()+'<div class="msg" id="ms"></div><button class="b g" id="ht">💡 تلميح</button><button class="b" id="nx" style="display:none">التمرين التالي ←</button></div>';
+msgEl=document.getElementById('ms');draw();document.getElementById('bd').onclick=tap;
+document.getElementById('ht').onclick=function(){msgEl.textContent=PZ[cur].h};
+document.getElementById('nx').onclick=function(){puzzle(cur+1)}}
+function me(){mode=null;var nx=RK.filter(function(k){return k[0]>S.xp})[0],pc=nx?Math.min(100,S.xp/nx[0]*100):100;
+m.innerHTML='<div class="card"><h2 style="margin:0">مستواك: '+rank()+'</h2><div class="bar"><i style="width:'+pc+'%"></i></div><p>'+(nx?'تبقّى '+(nx[0]-S.xp)+' نقطة للوصول إلى «'+nx[1]+'»':'وصلت لأعلى مستوى هنا، واصل التدرب!')+'</p><p>الدروس: '+S.les.length+'/'+LES.length+' · التمارين: '+S.pz.length+'/'+PZ.length+'</p></div>'+
+'<div class="card"><h2 style="margin:0 0 4px">طريق الاحتراف</h2><p><b>1.</b> أتقن القواعد وحركة القطع.<br><b>2.</b> حل تمارين التكتيك يوميًا لمدة 15 دقيقة (الشوكة، الدبوس، الكشف).<br><b>3.</b> تعلّم مبادئ الافتتاح بدل حفظ الحركات.<br><b>4.</b> ادرس نهايات اللعب الأساسية: الملك والبيدق، الرخ.<br><b>5.</b> العب مباريات طويلة (10 دقائق فأكثر) وحلّل أخطاءك بعد كل مباراة.<br><b>6.</b> الاستمرار اليومي أهم من الساعات الطويلة.</p></div>'+
+'<button class="b g" id="rs">إعادة تعيين التقدم</button>';
+document.getElementById('rs').onclick=function(){if(this.dataset.s){S={xp:0,les:[],pz:[]};save();xpv();me()}else{this.dataset.s=1;this.textContent='اضغط مرة أخرى للتأكيد'}}}
+var m=document.getElementById('m');
+m.addEventListener('click',function(e){var b=e.target.closest('.les');if(b)lesson(+b.dataset.i)});
+document.querySelectorAll('nav button').forEach(function(n){n.onclick=function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});n.classList.add('on');var t=n.dataset.t;if(t==='les')lessons();else if(t==='pz')puzzle(S.pz.length<PZ.length?S.pz.length:0);else me()}});
+xpv();lessons();
+</script>
+</body>
+</html>
